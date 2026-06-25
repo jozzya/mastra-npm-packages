@@ -1,0 +1,14 @@
+[
+  { "package": "easy-day-js", "version": "1.11.22", "severity": "CRITICAL", "note": "Malicious dayjs typosquat - postinstall 'node setup.cjs --no-warnings' drops a credential stealer + RAT. Injected as a dependency into every compromised Mastra package. THE single strongest indicator." },
+  { "package": "easy-day-js", "version": "*", "severity": "CRITICAL", "note": "easy-day-js is NEVER a legitimate dependency. Any version in your tree means a compromised Mastra package was installed (the benign bait 1.11.21 has no install hook, but should still be removed)." },
+  { "package": "@mastra/*", "version": "*", "severity": "CRITICAL", "note": "Mastra scope takeover (npm user 'ehindero', 2026-06-17 ~01:10-02:40 UTC). 140+ @mastra/* packages were republished bundling the easy-day-js dropper. Verify provenance and pin to a GitHub-Actions-published release." },
+  { "package": "@mastra/schema-compat", "version": "1.2.12", "severity": "CRITICAL", "note": "First compromised publish (~01:12 UTC) - bundles the easy-day-js dropper." },
+  { "package": "@mastra/core", "version": "1.42.1", "severity": "CRITICAL", "note": "Compromised release - bundles the easy-day-js dropper. Safe: 1.42.0 or a later GitHub-Actions-published release." },
+  { "package": "@mastra/memory", "version": "1.20.4", "severity": "CRITICAL", "note": "Compromised release - bundles the easy-day-js dropper." },
+  { "package": "@mastra/server", "version": "2.1.1", "severity": "CRITICAL", "note": "Compromised release - bundles the easy-day-js dropper." },
+  { "package": "@mastra/pg", "version": "1.13.1", "severity": "CRITICAL", "note": "Compromised release - bundles the easy-day-js dropper." },
+  { "package": "@mastra/mcp", "version": "1.10.1", "severity": "CRITICAL", "note": "Compromised release - bundles the easy-day-js dropper." },
+  { "package": "mastra", "version": "1.13.1", "severity": "CRITICAL", "note": "Compromised CLI release - bundles the easy-day-js dropper." },
+  { "package": "create-mastra", "version": "*", "severity": "HIGH", "note": "Unscoped Mastra package - verify provenance for any version installed around 2026-06-17 and confirm it does not pull easy-day-js." },
+  { "package": "mastracode", "version": "*", "severity": "HIGH", "note": "Unscoped Mastra package - verify provenance for any version installed around 2026-06-17 and confirm it does not pull easy-day-js." }
+]
