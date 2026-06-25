@@ -1,4 +1,4 @@
-# Mastra npm Package Compromise Scanner
+# Mastra npm package compromise scanner
 
 A shell script to check your projects for indicators of compromise related to the **Mastra npm supply-chain attack** (June 17, 2026).
 
